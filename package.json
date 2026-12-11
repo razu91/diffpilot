@@ -1,0 +1,16 @@
+{
+  "name": "diffpilot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An AI-powered local code review tool.",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB \"pnpm dev:api\" \"pnpm dev:web\"",
+    "dev:api": "pnpm --dir apps/api dev",
+    "dev:web": "pnpm --dir apps/web dev",
+    "build": "pnpm --dir apps/api build && pnpm --dir apps/web build",
+    "typecheck": "pnpm --dir apps/api typecheck && pnpm --dir apps/web exec tsc --noEmit"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

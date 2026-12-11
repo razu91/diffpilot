@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: diffpilot-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-diffpilot}
+      POSTGRES_USER: ${POSTGRES_USER:-diffpilot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_dev_password}
+
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+
+    volumes:
+      - diffpilot_pgdata:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${POSTGRES_USER:-diffpilot} -d ${POSTGRES_DB:-diffpilot}
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  diffpilot_pgdata:
