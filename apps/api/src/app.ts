@@ -1,9 +1,9 @@
-import express from "express";
+import express, { type Express } from "express";
 import { errorHandler } from "./middleware/error-handler.js";
 import { notFoundHandler } from "./middleware/not-found.js";
 import { healthRouter } from "./modules/health/health.route.js";
 
-export const app = express();
+export const app: Express = express();
 
 app.disable("x-powered-by");
 
